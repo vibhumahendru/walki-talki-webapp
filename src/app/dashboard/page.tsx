@@ -25,7 +25,7 @@ export default function Page(): React.JSX.Element {
           xs: 12,
         }}
       >
-        <Budget diff={12} trend="up" sx={{ height: '100%' }} value="$24k" />
+        <Budget diff={18} trend="up" sx={{ height: '100%' }} value="3h 42m" />
       </Grid>
       <Grid
         size={{
@@ -34,7 +34,7 @@ export default function Page(): React.JSX.Element {
           xs: 12,
         }}
       >
-        <TotalCustomers diff={16} trend="down" sx={{ height: '100%' }} value="1.6k" />
+        <TotalCustomers diff={6} trend="up" sx={{ height: '100%' }} value="4 calls" />
       </Grid>
       <Grid
         size={{
@@ -43,7 +43,7 @@ export default function Page(): React.JSX.Element {
           xs: 12,
         }}
       >
-        <TasksProgress sx={{ height: '100%' }} value={75.5} />
+        <TasksProgress sx={{ height: '100%' }} value={82} />
       </Grid>
       <Grid
         size={{
@@ -52,7 +52,7 @@ export default function Page(): React.JSX.Element {
           xs: 12,
         }}
       >
-        <TotalProfit sx={{ height: '100%' }} value="$15k" />
+        <TotalProfit sx={{ height: '100%' }} value="12 days" />
       </Grid>
       <Grid
         size={{
@@ -62,8 +62,8 @@ export default function Page(): React.JSX.Element {
       >
         <Sales
           chartSeries={[
-            { name: 'This year', data: [18, 16, 5, 8, 3, 14, 14, 16, 17, 19, 18, 20] },
-            { name: 'Last year', data: [12, 11, 4, 6, 2, 9, 9, 10, 11, 12, 13, 13] },
+            { name: 'Voice minutes', data: [42, 48, 36, 51, 47, 32, 28] },
+            { name: 'Steps (hundreds)', data: [28, 30, 24, 34, 31, 22, 18] },
           ]}
           sx={{ height: '100%' }}
         />
@@ -75,7 +75,7 @@ export default function Page(): React.JSX.Element {
           xs: 12,
         }}
       >
-        <Traffic chartSeries={[63, 15, 22]} labels={['Desktop', 'Tablet', 'Phone']} sx={{ height: '100%' }} />
+        <Traffic chartSeries={[44, 32, 24]} labels={['Emotions', 'Work', 'Relationships']} sx={{ height: '100%' }} />
       </Grid>
       <Grid
         size={{
@@ -85,36 +85,41 @@ export default function Page(): React.JSX.Element {
         }}
       >
         <LatestProducts
-          products={[
+          insights={[
             {
-              id: 'PRD-005',
-              name: 'Soja & Co. Eucalyptus',
-              image: '/assets/product-5.png',
-              updatedAt: dayjs().subtract(18, 'minutes').subtract(5, 'hour').toDate(),
+              id: 'INS-005',
+              title: 'Managed post-meeting frustration',
+              summary: 'Followed up on manager vent with clarifying questions and a scripted next step.',
+              avatar: '/assets/avatar-5.png',
+              updatedAt: dayjs().subtract(35, 'minutes').toDate(),
             },
             {
-              id: 'PRD-004',
-              name: 'Necessaire Body Lotion',
-              image: '/assets/product-4.png',
-              updatedAt: dayjs().subtract(41, 'minutes').subtract(3, 'hour').toDate(),
+              id: 'INS-004',
+              title: 'Theme emerging: decision fatigue',
+              summary: 'Three recent calls flagged “micro-decisions” as a key stressor.',
+              avatar: '/assets/avatar-3.png',
+              updatedAt: dayjs().subtract(2, 'hour').toDate(),
             },
             {
-              id: 'PRD-003',
-              name: 'Ritual of Sakura',
-              image: '/assets/product-3.png',
-              updatedAt: dayjs().subtract(5, 'minutes').subtract(3, 'hour').toDate(),
+              id: 'INS-003',
+              title: 'Walk & breathe reset landed well',
+              summary: '10-minute breathwork cue eased tension from 7 to 3.',
+              avatar: '/assets/avatar-8.png',
+              updatedAt: dayjs().subtract(4, 'hour').toDate(),
             },
             {
-              id: 'PRD-002',
-              name: 'Lancome Rouge',
-              image: '/assets/product-2.png',
-              updatedAt: dayjs().subtract(23, 'minutes').subtract(2, 'hour').toDate(),
+              id: 'INS-002',
+              title: 'Calendar collision avoided',
+              summary: 'Morning plan shifted deep work block after reviewing tomorrow’s calls.',
+              avatar: '/assets/avatar-2.png',
+              updatedAt: dayjs().subtract(7, 'hour').toDate(),
             },
             {
-              id: 'PRD-001',
-              name: 'Erbology Aloe Vera',
-              image: '/assets/product-1.png',
-              updatedAt: dayjs().subtract(10, 'minutes').toDate(),
+              id: 'INS-001',
+              title: 'Micro-win: evening wind-down',
+              summary: 'Three-night gratitude walk streak locked in.',
+              avatar: '/assets/avatar-6.png',
+              updatedAt: dayjs().subtract(11, 'hour').toDate(),
             },
           ]}
           sx={{ height: '100%' }}
@@ -128,48 +133,54 @@ export default function Page(): React.JSX.Element {
         }}
       >
         <LatestOrders
-          orders={[
+          followUps={[
             {
-              id: 'ORD-007',
-              customer: { name: 'Ekaterina Tankova' },
-              amount: 30.5,
-              status: 'pending',
-              createdAt: dayjs().subtract(10, 'minutes').toDate(),
+              id: 'FU-006',
+              person: { name: 'Priya S.' },
+              topic: 'Promotion anxiety',
+              nextStep: 'Send confidence reminder voice note before Friday stand-up',
+              status: 'scheduled',
+              createdAt: dayjs().add(1, 'day').toDate(),
             },
             {
-              id: 'ORD-006',
-              customer: { name: 'Cao Yu' },
-              amount: 25.1,
-              status: 'delivered',
-              createdAt: dayjs().subtract(10, 'minutes').toDate(),
+              id: 'FU-005',
+              person: { name: 'James L.' },
+              topic: 'Post-walk check-in',
+              nextStep: 'Confirm if lunchtime breathwork cue reduced afternoon slump',
+              status: 'awaiting',
+              createdAt: dayjs().toDate(),
             },
             {
-              id: 'ORD-004',
-              customer: { name: 'Alexa Richardson' },
-              amount: 10.99,
-              status: 'refunded',
-              createdAt: dayjs().subtract(10, 'minutes').toDate(),
+              id: 'FU-004',
+              person: { name: 'Monica R.' },
+              topic: 'Reconnect with mom',
+              nextStep: 'Nudge sent to schedule a Sunday call',
+              status: 'sent',
+              createdAt: dayjs().subtract(1, 'day').toDate(),
             },
             {
-              id: 'ORD-003',
-              customer: { name: 'Anje Keizer' },
-              amount: 96.43,
-              status: 'pending',
-              createdAt: dayjs().subtract(10, 'minutes').toDate(),
+              id: 'FU-003',
+              person: { name: 'Devon T.' },
+              topic: 'Goal alignment review',
+              nextStep: 'Biweekly orientation scheduled for Monday 8am',
+              status: 'scheduled',
+              createdAt: dayjs().add(3, 'day').toDate(),
             },
             {
-              id: 'ORD-002',
-              customer: { name: 'Clarke Gillebert' },
-              amount: 32.54,
-              status: 'delivered',
-              createdAt: dayjs().subtract(10, 'minutes').toDate(),
+              id: 'FU-002',
+              person: { name: 'Sara K.' },
+              topic: 'Evening wind-down',
+              nextStep: 'Remind to cue 5-minute stretch once calendar shows last meeting',
+              status: 'awaiting',
+              createdAt: dayjs().toDate(),
             },
             {
-              id: 'ORD-001',
-              customer: { name: 'Adam Denisov' },
-              amount: 16.76,
-              status: 'delivered',
-              createdAt: dayjs().subtract(10, 'minutes').toDate(),
+              id: 'FU-001',
+              person: { name: 'Leo C.' },
+              topic: 'Decision fatigue follow-up',
+              nextStep: 'Ask which tasks were delegated after yesterday’s call',
+              status: 'sent',
+              createdAt: dayjs().subtract(2, 'day').toDate(),
             },
           ]}
           sx={{ height: '100%' }}

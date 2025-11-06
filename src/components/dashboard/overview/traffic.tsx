@@ -9,14 +9,18 @@ import { useTheme } from '@mui/material/styles';
 import type { SxProps } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import type { Icon } from '@phosphor-icons/react/dist/lib/types';
-import { DesktopIcon } from '@phosphor-icons/react/dist/ssr/Desktop';
-import { DeviceTabletIcon } from '@phosphor-icons/react/dist/ssr/DeviceTablet';
-import { PhoneIcon } from '@phosphor-icons/react/dist/ssr/Phone';
+import { ChatsCircleIcon } from '@phosphor-icons/react/dist/ssr/ChatsCircle';
+import { BriefcaseIcon } from '@phosphor-icons/react/dist/ssr/Briefcase';
+import { HeartIcon } from '@phosphor-icons/react/dist/ssr/Heart';
 import type { ApexOptions } from 'apexcharts';
 
 import { Chart } from '@/components/core/chart';
 
-const iconMapping = { Desktop: DesktopIcon, Tablet: DeviceTabletIcon, Phone: PhoneIcon } as Record<string, Icon>;
+const iconMapping = {
+  Emotions: ChatsCircleIcon,
+  Work: BriefcaseIcon,
+  Relationships: HeartIcon,
+} as Record<string, Icon>;
 
 export interface TrafficProps {
   chartSeries: number[];
@@ -29,7 +33,7 @@ export function Traffic({ chartSeries, labels, sx }: TrafficProps): React.JSX.El
 
   return (
     <Card sx={sx}>
-      <CardHeader title="Traffic source" />
+      <CardHeader title="Conversation focus" />
       <CardContent>
         <Stack spacing={2}>
           <Chart height={300} options={chartOptions} series={chartSeries} type="donut" width="100%" />

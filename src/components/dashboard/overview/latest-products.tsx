@@ -1,5 +1,5 @@
 import React from 'react';
-import Box from '@mui/material/Box';
+import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
@@ -11,49 +11,57 @@ import ListItem from '@mui/material/ListItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
 import type { SxProps } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { DotsThreeVerticalIcon } from '@phosphor-icons/react/dist/ssr/DotsThreeVertical';
 import dayjs from 'dayjs';
 
-export interface Product {
+export interface Insight {
   id: string;
-  image: string;
-  name: string;
+  avatar?: string;
+  title: string;
+  summary: string;
   updatedAt: Date;
 }
 
 export interface LatestProductsProps {
-  products?: Product[];
+  insights?: Insight[];
   sx?: SxProps;
 }
 
-export function LatestProducts({ products = [], sx }: LatestProductsProps): React.JSX.Element {
+export function LatestProducts({ insights = [], sx }: LatestProductsProps): React.JSX.Element {
   return (
     <Card sx={sx}>
-      <CardHeader title="Latest products" />
+      <CardHeader title="Recent insight highlights" />
       <Divider />
       <List>
-        {products.map((product, index) => (
-          <ListItem divider={index < products.length - 1} key={product.id}>
+        {insights.map((insight, index) => (
+          <ListItem divider={index < insights.length - 1} key={insight.id}>
             <ListItemAvatar>
-              {product.image ? (
-                <Box component="img" src={product.image} sx={{ borderRadius: 1, height: '48px', width: '48px' }} />
-              ) : (
-                <Box
-                  sx={{
-                    borderRadius: 1,
-                    backgroundColor: 'var(--mui-palette-neutral-200)',
-                    height: '48px',
-                    width: '48px',
-                  }}
-                />
-              )}
+              <Avatar src={insight.avatar} sx={{ height: 48, width: 48 }} />
             </ListItemAvatar>
             <ListItemText
-              primary={product.name}
+              primary={insight.title}
               primaryTypographyProps={{ variant: 'subtitle1' }}
-              secondary={`Updated ${dayjs(product.updatedAt).format('MMM D, YYYY')}`}
-              secondaryTypographyProps={{ variant: 'body2' }}
+              secondary={
+                <React.Fragment>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'text.secondary',
+                      display: '-webkit-box',
+                      WebkitBoxOrient: 'vertical',
+                      WebkitLineClamp: 2,
+                      overflow: 'hidden',
+                    }}
+                  >
+                    {insight.summary}
+                  </Typography>
+                  <Typography color="text.secondary" variant="caption">
+                    Logged {dayjs(insight.updatedAt).format('MMM D, YYYY h:mm A')}
+                  </Typography>
+                </React.Fragment>
+              }
             />
             <IconButton edge="end">
               <DotsThreeVerticalIcon weight="bold" />
@@ -69,7 +77,7 @@ export function LatestProducts({ products = [], sx }: LatestProductsProps): Reac
           size="small"
           variant="text"
         >
-          View all
+          Open insights
         </Button>
       </CardActions>
     </Card>
