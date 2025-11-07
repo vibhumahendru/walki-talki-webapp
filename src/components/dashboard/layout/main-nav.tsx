@@ -13,14 +13,45 @@ import { MagnifyingGlassIcon } from '@phosphor-icons/react/dist/ssr/MagnifyingGl
 import { UsersIcon } from '@phosphor-icons/react/dist/ssr/Users';
 
 import { usePopover } from '@/hooks/use-popover';
+import { triggerLandingPageCall, RoomConnectionInfo } from '@/lib/livekit/livekit';
 
 import { MobileNav } from './mobile-nav';
 import { UserPopover } from './user-popover';
+import { VoiceAgentModal } from './voice-agent-modal';
+import { PhoneCallIcon } from '@phosphor-icons/react';
 
 export function MainNav(): React.JSX.Element {
   const [openNav, setOpenNav] = React.useState<boolean>(false);
+  const [isVoiceModalOpen, setIsVoiceModalOpen] = React.useState<boolean>(false);
+  const [connectionInfo, setConnectionInfo] = React.useState<RoomConnectionInfo | null>(null);
+  const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
   const userPopover = usePopover<HTMLDivElement>();
+
+  const handlePhoneCallClick = async (): Promise<void> => {
+    if (isVoiceModalOpen) {
+      setIsVoiceModalOpen(false);
+      setConnectionInfo(null);
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const info = await triggerLandingPageCall();
+      setConnectionInfo(info);
+      setIsVoiceModalOpen(true);
+    } catch (error) {
+      console.error('Failed to start voice call:', error);
+      // You might want to show a toast/alert here
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCloseVoiceModal = (): void => {
+    setIsVoiceModalOpen(false);
+    setConnectionInfo(null);
+  };
 
   return (
     <React.Fragment>
@@ -48,9 +79,9 @@ export function MainNav(): React.JSX.Element {
             >
               <ListIcon />
             </IconButton>
-            <Tooltip title="Search">
-              <IconButton>
-                <MagnifyingGlassIcon />
+            <Tooltip title="Call">
+              <IconButton onClick={handlePhoneCallClick} disabled={isLoading}>
+                <PhoneCallIcon />
               </IconButton>
             </Tooltip>
           </Stack>
@@ -82,6 +113,11 @@ export function MainNav(): React.JSX.Element {
           setOpenNav(false);
         }}
         open={openNav}
+      />
+      <VoiceAgentModal
+        isOpen={isVoiceModalOpen}
+        onClose={handleCloseVoiceModal}
+        connectionInfo={connectionInfo}
       />
     </React.Fragment>
   );
