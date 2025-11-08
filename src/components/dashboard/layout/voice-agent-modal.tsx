@@ -1,3 +1,4 @@
+import * as React from "react";
 import { useEffect, useState, useRef } from "react";
 import "@livekit/components-styles";
 import {
@@ -8,6 +9,7 @@ import {
   useTracks,
 } from "@livekit/components-react";
 import { Track, ParticipantKind } from "livekit-client";
+import type { RemoteTrack } from "livekit-client";
 import { Phone, Mic, MicOff } from "lucide-react";
 import { RoomConnectionInfo } from "@/lib/livekit/livekit";
 import { supabase } from "@/lib/supabase/client";
@@ -95,7 +97,7 @@ function VoiceAgentContent({ onClose, roomName }: { onClose: () => void; roomNam
       }
 
       // Find agent participant
-      const agentParticipant = Array.from(room.remoteParticipants.values()).find(
+      const agentParticipant = [...room.remoteParticipants.values()].find(
         (p) => p.kind === ParticipantKind.AGENT
       );
       
@@ -126,7 +128,7 @@ function VoiceAgentContent({ onClose, roomName }: { onClose: () => void; roomNam
     setAgentState("ready");
     
     try {
-      const agentParticipant = Array.from(room.remoteParticipants.values()).find(
+      const agentParticipant = [...room.remoteParticipants.values()].find(
         (p) => p.kind === ParticipantKind.AGENT
       );
       
@@ -150,14 +152,10 @@ function VoiceAgentContent({ onClose, roomName }: { onClose: () => void; roomNam
     const localParticipant = room.localParticipant;
     const audioTrack = localParticipant.getTrackPublication(Track.Source.Microphone);
 
-    if (audioTrack) {
-      if (isMuted) {
-        await audioTrack.unmute();
-      } else {
-        await audioTrack.mute();
-      }
-      setIsMuted(!isMuted);
-    }
+    if (!audioTrack) return;
+
+    await (isMuted ? audioTrack.unmute() : audioTrack.mute());
+    setIsMuted((prev) => !prev);
   };
 
   // Handle call end
@@ -185,24 +183,22 @@ function VoiceAgentContent({ onClose, roomName }: { onClose: () => void; roomNam
   // Get display text based on state
   const getStateText = () => {
     if (isPushingToTalk) return "Recording...";
-    
-    switch (agentState) {
-      case "connecting":
-        return "Connecting...";
-      case "listening":
-        return "Agent is listening";
-      case "speaking":
-        return "Agent is speaking";
-      default:
-        return "Ready - Hold button to talk";
-    }
+
+    const labels: Record<typeof agentState, string> = {
+      connecting: "Connecting...",
+      ready: "Ready - Hold button to talk",
+      listening: "Agent is listening",
+      speaking: "Agent is speaking",
+    };
+
+    return labels[agentState];
   };
 
   // Monitor agent speaking state
   useEffect(() => {
     if (!room) return;
 
-    const handleTrackSubscribed = (track: any) => {
+    const handleTrackSubscribed = (track: RemoteTrack) => {
       if (track.kind === Track.Kind.Audio) {
         setAgentState("speaking");
       }

@@ -6,6 +6,7 @@ import GlobalStyles from '@mui/material/GlobalStyles';
 import { AuthGuard } from '@/components/auth/auth-guard';
 import { MainNav } from '@/components/dashboard/layout/main-nav';
 import { SideNav } from '@/components/dashboard/layout/side-nav';
+import { CallAnalysisProvider } from '@/contexts/call-analysis-context';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -26,25 +27,27 @@ export default function Layout({ children }: LayoutProps): React.JSX.Element {
           },
         }}
       />
-      <Box
-        sx={{
-          bgcolor: 'var(--mui-palette-background-default)',
-          display: 'flex',
-          flexDirection: 'column',
-          position: 'relative',
-          minHeight: '100%',
-        }}
-      >
-        <SideNav />
-        <Box sx={{ display: 'flex', flex: '1 1 auto', flexDirection: 'column', pl: { lg: 'var(--SideNav-width)' } }}>
-          <MainNav />
-          <main>
-            <Container maxWidth="xl" sx={{ py: '64px' }}>
-              {children}
-            </Container>
-          </main>
+      <CallAnalysisProvider>
+        <Box
+          sx={{
+            bgcolor: 'var(--mui-palette-background-default)',
+            display: 'flex',
+            flexDirection: 'column',
+            position: 'relative',
+            minHeight: '100%',
+          }}
+        >
+          <SideNav />
+          <Box sx={{ display: 'flex', flex: '1 1 auto', flexDirection: 'column', pl: { lg: 'var(--SideNav-width)' } }}>
+            <MainNav />
+            <main>
+              <Container maxWidth="xl" sx={{ py: '64px' }}>
+                {children}
+              </Container>
+            </main>
+          </Box>
         </Box>
-      </Box>
+      </CallAnalysisProvider>
     </AuthGuard>
   );
 }
